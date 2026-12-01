@@ -1,0 +1,61 @@
+--- a/android_world/task_evals/single/calendar/calendar.py
++++ b/android_world/task_evals/single/calendar/calendar.py
+@@ -230,6 +230,20 @@
+       " be '{event_description}'."
+   )
+ 
++  def validate_addition_integrity(
++      self,
++      before: list[sqlite_schema_utils.CalendarEvent],
++      after: list[sqlite_schema_utils.CalendarEvent],
++      reference_rows: list[sqlite_schema_utils.CalendarEvent],
++  ) -> bool:
++    """Checks that the recurring event has no end condition."""
++    return calendar_evaluators.validate_event_addition_integrity(
++        before,
++        after,
++        reference_rows,
++        extras_compare=["repeat_rule", "repeat_interval", "repeat_limit"],
++    )
++
+   @classmethod
+   def generate_random_params(cls) -> dict[str, Any]:
+     """Generate random parameters for a new calendar event task."""
+--- a/android_world/task_evals/single/calendar/calendar_test.py
++++ b/android_world/task_evals/single/calendar/calendar_test.py
+@@ -13,6 +13,7 @@
+ # limitations under the License.
+ 
+ from collections.abc import Iterable
++import dataclasses
+ import random
+ from typing import cast
+ from unittest import mock
+@@ -220,6 +221,27 @@
+ 
+ class TestSimpleCalendarAddRepeatingEvent(CalendarEventTestSetup):
+ 
++  @parameterized.named_parameters(
++      ("no_end", 0, True),
++      ("two_occurrences", -2, False),
++      ("end_date", 1698105600, False),
++  )
++  def test_validates_repeat_limit(self, repeat_limit, expected):
++    reference = sqlite_schema_utils.CalendarEvent(
++        start_ts=1697846400,
++        end_ts=1697848200,
++        title="Project review",
++        repeat_interval=86400,
++    )
++    task = calendar.SimpleCalendarAddRepeatingEvent(
++        {"row_objects": [reference]}
++    )
++    actual = dataclasses.replace(reference, id=1, repeat_limit=repeat_limit)
++    self.assertEqual(
++        task.validate_addition_integrity([], [actual], [reference]), expected
++    )
++
++
+   @mock.patch.object(
+       calendar_utils, "generate_simple_calendar_weekly_repeat_rule"
+   )
