@@ -1,0 +1,19 @@
+Initial test criteria, 1 December 2026
+
+Select multiple public benchmarks beyond tau-bench. For at least one, execute the
+published scoring code on paired, independently labeled outcomes. For another,
+test a different workflow or modality. Prefer maintained source and real task configs.
+Record commit IDs; never report constructed outcomes as observed model behavior.
+
+Grader invariants: changing only a harmless representation of a correct answer
+should preserve success. Changing an explicitly required fact, unit, direction,
+or date should remove full credit. Independently verify the task requires it.
+
+Environment/task invariants: initial state should make the task feasible. Any
+accepted alternative outcome must satisfy the user's request; equivalent setups
+should admit equivalent outcomes. Distinguish a local grading test from a complete
+environment run. Keep positive and negative controls and disclose selection rules.
+
+After initial inspection, compare with issue trackers and the literature. Credit
+known results. A single benchmark case warrants a narrow claim. Only count tasks
+as affected if actually tested, and distinguish task configs from independent defects.

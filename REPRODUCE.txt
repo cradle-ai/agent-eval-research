@@ -1,0 +1,33 @@
+Cradle cross-benchmark audit | 1 December 2026
+
+Use Python 3.11 (tested on Windows), a new virtual environment and an internet
+connection for the first run. No model credentials, GPU or hosted app are needed.
+In the directory containing this file:
+
+python -m pip install numpy==1.26.4 python-docx==1.1.2 lxml==5.3.0 typing-extensions==4.12.2
+python replay.py --cache replay-inputs --output reproduced.json
+
+An optional --examples example-documents argument keeps the generated desktop
+documents for inspection. By default they are written to temporary storage.
+The cache includes public archived browser trajectories. It can be reused offline.
+Compare the JSON with results.json. JSON keys and arrays have deterministic order.
+
+WorkArena. The archival sample comprises eight trajectories, four models and two
+multi-chart retrieval tasks. Ratings are joined on model, experiment and task.
+Only the Canon episode is independently adjudicated here. The validator is
+compiled from the pinned source without changing its method body. Its parent
+browser hook is inert, its URL precondition is true, and chart retrieval returns
+the reconstructed series. Both percentage precision assumptions are recorded.
+
+AndroidWorld. Original grading methods operate on the upstream row definitions.
+Calendar uses an injected row reader at the emulator boundary, and the recipe
+experiment uses SQLite in memory with the upstream insert builder. A forced
+first ingredient choice covers every slot with a deterministic seed. The
+follow-up restricted seed sweep keeps the true background sampler and skips the
+provably empty target search. It checks both states using the upstream removal
+predicate. The nonempty recipe admission policy is an experimental option.
+
+OSWorld. The unmodified table comparator is extracted from the pinned repository.
+It reads real DOCX files derived from the official reference artifacts. No VM
+or office application is required for this file-level metric. The runner stores
+pinned input URLs and byte hashes for replay. The reference assets stay in cache.

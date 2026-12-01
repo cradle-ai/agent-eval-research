@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using the audit or its replay code."
+title: "When a Better Agent Answer Gets a Worse Score"
+type: software
+authors:
+  - family-names: Shrouty
+    given-names: Vismay
+    affiliation: Cradle Research
+repository-code: "https://github.com/cradle-ai/agent-eval-research"
